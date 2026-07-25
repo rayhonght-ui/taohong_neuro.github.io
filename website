@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. [Your Name] — Neuroscience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1d1f;
+    --ink-soft:#4a4f54;
+    --ink-faint:#8b9096;
+    --paper:#fbfaf7;
+    --line:#e4e1d8;
+    --accent:#2d5f5d;      /* deep teal — quiet, not the AI-default clay */
+    --accent-soft:#e8efee;
+    --maxw:820px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(251,250,247,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .name{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:600;letter-spacing:.01em}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav a{color:var(--ink-soft);text-decoration:none;font-size:.9rem;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:600px){nav ul{gap:16px}nav a{font-size:.82rem}nav .name{display:none}}
+
+  /* ---- hero ---- */
+  header.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--accent);font-weight:600;margin-bottom:22px;
+  }
+  h1{
+    font-family:'Newsreader',serif;font-weight:500;
+    font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.08;
+    letter-spacing:-.01em;margin-bottom:24px;
+  }
+  .lede{font-size:1.18rem;color:var(--ink-soft);max-width:60ch;font-family:'Newsreader',serif}
+  .lede em{color:var(--ink);font-style:italic}
+  .affil{margin-top:28px;font-size:.92rem;color:var(--ink-faint)}
+
+  /* ---- sections ---- */
+  section{padding:66px 0;border-bottom:1px solid var(--line)}
+  .sec-label{
+    font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--ink-faint);font-weight:600;margin-bottom:26px;
+  }
+  section h2{font-family:'Newsreader',serif;font-weight:500;font-size:1.9rem;margin-bottom:18px;letter-spacing:-.01em}
+  section p{color:var(--ink-soft);max-width:64ch;margin-bottom:16px}
+  section p a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  section p a:hover{border-bottom-color:var(--accent)}
+
+  .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .interests span{
+    font-size:.85rem;padding:5px 13px;border:1px solid var(--line);
+    border-radius:999px;color:var(--ink-soft);background:#fff;
+  }
+
+  /* ---- publications ---- */
+  .pub{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:20px}
+  .pub:first-of-type{border-top:none}
+  .pub .yr{font-family:'Newsreader',serif;font-size:1.05rem;color:var(--ink-faint);padding-top:1px}
+  .pub .title{font-weight:500;color:var(--ink);margin-bottom:5px;line-height:1.4}
+  .pub .authors{font-size:.9rem;color:var(--ink-soft);margin-bottom:4px}
+  .pub .authors b{color:var(--ink);font-weight:600}
+  .pub .venue{font-size:.88rem;color:var(--ink-faint);font-style:italic;font-family:'Newsreader',serif}
+  .pub .links{margin-top:8px;display:flex;gap:16px}
+  .pub .links a{font-size:.82rem;color:var(--accent);text-decoration:none;letter-spacing:.02em}
+  .pub .links a:hover{text-decoration:underline}
+  @media(max-width:600px){.pub{grid-template-columns:1fr;gap:6px}.pub .yr{font-size:.82rem}}
+
+  /* ---- cv + contact ---- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    padding:12px 22px;border-radius:6px;font-size:.92rem;font-weight:500;
+    transition:opacity .2s;margin-top:8px;
+  }
+  .btn:hover{opacity:.88}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}
+  .contact-grid a{color:var(--ink);text-decoration:none;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .contact-grid a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  .contact-grid .k{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-faint);margin-bottom:4px}
+
+  footer{padding:40px 0;text-align:center;color:var(--ink-faint);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="name">[Your Name]</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Postdoctoral Researcher · Neuroscience</div>
+    <h1>Dr. [Your Name]</h1>
+    <p class="lede">I study <em>how neural circuits give rise to behavior</em> — combining electrophysiology, imaging, and computational modeling to understand the brain from the level of single cells to systems.</p>
+    <p class="affil">[Lab Name] · [Department], [University]</p>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">About</div>
+    <h2>Research</h2>
+    <p>My work centers on [your research focus — e.g. the mechanisms of learning and memory in cortical circuits]. During my PhD at [Institution] I developed [method/finding], and my current postdoctoral work extends this to [current question].</p>
+    <p>I'm broadly interested in bridging experimental and theoretical approaches to neuroscience, and in building open tools that make rigorous analysis accessible to other labs.</p>
+    <div class="interests">
+      <span>Systems Neuroscience</span>
+      <span>Electrophysiology</span>
+      <span>Two-photon Imaging</span>
+      <span>Computational Modeling</span>
+      <span>Learning &amp; Memory</span>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-label">Selected Work</div>
+    <h2>Publications</h2>
+
+    <div class="pub">
+      <div class="yr">2025</div>
+      <div>
+        <div class="title">Title of your most recent paper goes here</div>
+        <div class="authors"><b>[Your Name]</b>, Coauthor A, Coauthor B, Senior Author</div>
+        <div class="venue">Nature Neuroscience</div>
+        <div class="links"><a href="#">PDF</a><a href="#">DOI</a><a href="#">Code</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2024</div>
+      <div>
+        <div class="title">A second representative publication title</div>
+        <div class="authors"><b>[Your Name]</b>, Coauthor C, Senior Author</div>
+        <div class="venue">Neuron</div>
+        <div class="links"><a href="#">PDF</a><a href="#">DOI</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2022</div>
+      <div>
+        <div class="title">An earlier paper from your PhD work</div>
+        <div class="authors">Coauthor D, <b>[Your Name]</b>, Senior Author</div>
+        <div class="venue">eLife</div>
+        <div class="links"><a href="#">PDF</a><a href="#">DOI</a></div>
+      </div>
+    </div>
+
+    <p style="margin-top:26px"><a href="#">Full list on Google Scholar →</a></p>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="sec-label">Curriculum Vitae</div>
+    <h2>CV</h2>
+    <p>A full account of my training, publications, talks, teaching, and awards.</p>
+    <a class="btn" href="cv.pdf" download>Download CV (PDF)</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">Get in Touch</div>
+    <h2>Contact</h2>
+    <p>Happy to talk about collaborations, data, or code. The fastest way to reach me is email.</p>
+    <div class="contact-grid">
+      <a href="mailto:you@university.edu"><span class="k">Email</span>you@university.edu</a>
+      <a href="#"><span class="k">Google Scholar</span>Profile</a>
+      <a href="#"><span class="k">ORCID</span>0000-0000-0000-0000</a>
+      <a href="#"><span class="k">GitHub</span>@username</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 [Your Name] · [University]</div>
+</footer>
+
+</body>
+</html>
